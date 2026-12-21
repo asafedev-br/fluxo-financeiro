@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluxo, painel financeiro que roda só no seu navegador</title>
+<meta name="description" content="Importe o extrato em CSV e veja entradas, saídas e gastos por categoria. Os dados ficam no seu navegador, nada é enviado para servidor.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topo">
+  <div class="marca"><span class="logo" aria-hidden="true"></span><b>Fluxo</b></div>
+  <div class="acoes">
+    <label class="btn" for="arquivo">Importar CSV</label>
+    <input id="arquivo" type="file" accept=".csv,text/csv" hidden>
+    <button class="btn ghost" id="limpar" type="button">Limpar dados</button>
+  </div>
+</header>
+
+<main>
+  <p id="msg" class="msg" hidden role="status"></p>
+
+  <section id="vazio" class="vazio">
+    <h1>Seu extrato, entendido em segundos.</h1>
+    <p>Arraste um CSV do banco para qualquer lugar da página ou use os dados de exemplo. Tudo é processado e guardado só neste navegador.</p>
+    <div class="vazio-acoes">
+      <label class="btn grande" for="arquivo">Escolher arquivo CSV</label>
+      <button class="btn ghost grande" type="button" data-demo>Ver com dados de exemplo</button>
+    </div>
+    <ul class="dicas">
+      <li><b>Colunas aceitas</b>Data, Descrição e Valor (ou Crédito e Débito)</li>
+      <li><b>Formatos</b>21/12/2026 ou 2026-12-21; 1.234,56 ou 1234.56</li>
+      <li><b>Privacidade</b>Sem servidor, sem conta, sem rastreio</li>
+    </ul>
+  </section>
+
+  <section id="painel" hidden>
+    <div class="cabeca">
+      <h1>Resumo de <span id="mes-rotulo"></span></h1>
+      <label class="sel"><span>Mês</span><select id="mes"></select></label>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><span>Entradas</span><b id="k-entrada" class="pos"></b></div>
+      <div class="kpi"><span>Saídas</span><b id="k-saida" class="neg"></b></div>
+      <div class="kpi"><span>Saldo do mês</span><b id="k-saldo"></b></div>
+      <div class="kpi"><span>Gasto médio, 3 meses</span><b id="k-media"></b></div>
+    </div>
+
+    <div class="grade">
+      <div class="cartao">
+        <h2>Entradas e saídas por mês</h2>
+        <canvas id="barras" role="img" aria-label="Gráfico de barras com entradas e saídas por mês"></canvas>
+        <p class="leg-barras"><i class="e"></i>Entradas <i class="s"></i>Saídas</p>
+      </div>
+      <div class="cartao">
+        <h2>Gastos por categoria</h2>
+        <div class="rosca-box">
+          <canvas id="rosca" role="img" aria-label="Gráfico de rosca com gastos por categoria"></canvas>
+          <ul id="legenda" class="legenda"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="grade g2">
+      <div class="cartao">
+        <h2>Maiores gastos do mês</h2>
+        <ul id="maiores" class="maiores"></ul>
+      </div>
+      <div class="cartao lanc">
+        <div class="lanc-cab">
+          <h2>Lançamentos <small id="contagem"></small></h2>
+          <input id="busca" type="search" placeholder="Buscar descrição ou categoria" aria-label="Buscar lançamentos">
+        </div>
+        <div class="tab-scroll"><table><thead><tr><th>Dia</th><th>Descrição</th><th>Categoria</th><th class="num">Valor</th></tr></thead><tbody id="tabela"></tbody></table></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">Feito por <a href="https://asafeweb.com.br">Asafe</a>. Código aberto no GitHub. Seus dados não saem deste navegador.</footer>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
